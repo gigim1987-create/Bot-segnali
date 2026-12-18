@@ -1,16 +1,17 @@
+import os
 from telethon import TelegramClient, events
+from telethon.sessions import StringSession
 
-# --- METTI QUI I TUOI DATI ---
-API_ID = 30570926
-API_HASH = "94bc7719a9bd79bae7e125afce2c380"
-DEST_ID = "@imieisegnali_luigi"  # il tuo canale dove devono arrivare i segnali
+API_ID = int(os.getenv("API_ID", "0"))
+API_HASH = os.getenv("API_HASH", "")
+SESSION_STRING = os.getenv("SESSION_STRING", "")
 
-# Lista dei canali da copiare - aggiungi tutti quelli che vuoi
+DEST_ID = "@imieisegnali_luigi"
 SOURCE_IDS = [
-    -1003698744912,  # Esempio: ELITE di Cedric
+    -1003698744912,
 ]
 
-client = TelegramClient('sessione_luigi', API_ID, API_HASH)
+client = TelegramClient(StringSession(SESSION_STRING), API_ID, API_HASH)
 
 @client.on(events.NewMessage(chats=SOURCE_IDS))
 async def copia(event):
